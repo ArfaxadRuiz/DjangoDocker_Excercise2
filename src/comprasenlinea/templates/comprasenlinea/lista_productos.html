@@ -1,0 +1,15 @@
+{% extends "layouts/index.html" %}
+
+{% block title %}Lista de Productos{% endblock %}
+
+{% block body %}
+<h1 class="text-2xl font-bold mb-4">Productos disponibles</h1>
+<ul>
+  {% for producto in productos %}
+  <div>
+    <p>{{ producto.nombre }} - ${{ producto.precio }}</p>
+    <a href="{% url 'comprasenlinea:agregar_carrito' producto.id %}">Agregar al carrito</a>
+  </div>
+  {% endfor %}
+</ul>
+{% endblock %}
